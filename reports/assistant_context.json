@@ -1,0 +1,430 @@
+{
+  "how_to_use": "Answer questions about this data mining project using ONLY this evidence. Never invent statistics, model results, dataset facts or segments. If the evidence does not contain the answer, say so. Distinguish observed data from model predictions. Predictions do not prove causation. Quantify where possible and keep answers short and clear.",
+  "project": {
+    "title": "E-Commerce Purchase Prediction & Behavior Mining",
+    "course": "Data Mining - AIE323",
+    "dataset": "UCI Online Shoppers Purchasing Intention Dataset",
+    "random_state": 42
+  },
+  "dataset": {
+    "raw_rows": 12330,
+    "rows_after_cleaning": 12205,
+    "columns": 18,
+    "columns_after_feature_engineering": 21,
+    "duplicates_removed": 125,
+    "missing_values": 0,
+    "purchases": 1908,
+    "purchase_rate": 0.1563,
+    "train_rows": 9764,
+    "test_rows": 2441,
+    "test_purchase_rate": 0.1565
+  },
+  "attributes": {
+    "numeric": [
+      "Administrative",
+      "Administrative_Duration",
+      "Informational",
+      "Informational_Duration",
+      "ProductRelated",
+      "ProductRelated_Duration",
+      "BounceRates",
+      "ExitRates",
+      "PageValues",
+      "SpecialDay",
+      "TotalPages",
+      "TotalDuration",
+      "AvgDurationPerPage"
+    ],
+    "categorical": [
+      "Month",
+      "VisitorType",
+      "OperatingSystems",
+      "Browser",
+      "Region",
+      "TrafficType",
+      "Weekend"
+    ],
+    "note": "Month has 10 values, no January and no April. OS/Browser/Region/TrafficType are anonymous codes."
+  },
+  "eda_findings": {
+    "purchase_rate_pct": 15.63,
+    "purchase_rate_by_month_pct": {
+      "Nov": 25.5,
+      "Oct": 20.9,
+      "Sep": 19.2,
+      "Aug": 17.6,
+      "Jul": 15.3,
+      "Dec": 12.7,
+      "May": 11.0,
+      "Mar": 10.3,
+      "June": 10.2,
+      "Feb": 1.7
+    },
+    "purchase_rate_by_visitor_type_pct": {
+      "New_Visitor": 24.9,
+      "Other": 19.8,
+      "Returning_Visitor": 14.1
+    },
+    "purchase_rate_weekend_pct": {
+      "Weekend": 17.5,
+      "Weekday": 15.1
+    },
+    "purchase_rate_top_traffic_types_pct": {
+      "2": 21.7,
+      "1": 11.0,
+      "3": 8.9,
+      "4": 15.5,
+      "13": 5.9,
+      "10": 20.0,
+      "6": 12.0,
+      "8": 27.7,
+      "5": 21.5,
+      "11": 19.0
+    },
+    "mean_pages_by_outcome": {
+      "False": {
+        "Administrative": 2.14,
+        "Informational": 0.46,
+        "ProductRelated": 29.05
+      },
+      "True": {
+        "Administrative": 3.39,
+        "Informational": 0.79,
+        "ProductRelated": 48.21
+      }
+    },
+    "mean_session_values_by_outcome": {
+      "False": {
+        "PageValues": 2.0,
+        "BounceRates": 0.0232,
+        "ExitRates": 0.0455,
+        "TotalDuration_seconds": 1188.2
+      },
+      "True": {
+        "PageValues": 27.26,
+        "BounceRates": 0.0051,
+        "ExitRates": 0.0196,
+        "TotalDuration_seconds": 2053.3
+      }
+    }
+  },
+  "models": {
+    "Dummy (most frequent)": {
+      "Model": "Dummy (most frequent)",
+      "Accuracy": 0.8435,
+      "Precision": 0.0,
+      "Recall": 0.0,
+      "F1": 0.0,
+      "ROC_AUC": 0.5,
+      "PR_AUC": 0.1565
+    },
+    "Logistic Regression": {
+      "Model": "Logistic Regression",
+      "Accuracy": 0.8472,
+      "Precision": 0.5075,
+      "Recall": 0.7958,
+      "F1": 0.6198,
+      "ROC_AUC": 0.9096,
+      "PR_AUC": 0.6626
+    },
+    "Decision Tree": {
+      "Model": "Decision Tree",
+      "Accuracy": 0.8447,
+      "Precision": 0.5023,
+      "Recall": 0.8639,
+      "F1": 0.6352,
+      "ROC_AUC": 0.913,
+      "PR_AUC": 0.6725
+    },
+    "Random Forest": {
+      "Model": "Random Forest",
+      "Accuracy": 0.9005,
+      "Precision": 0.7683,
+      "Recall": 0.5209,
+      "F1": 0.6209,
+      "ROC_AUC": 0.9253,
+      "PR_AUC": 0.7277
+    },
+    "Random Forest (tuned)": {
+      "Model": "Random Forest (tuned)",
+      "Accuracy": 0.8959,
+      "Precision": 0.6553,
+      "Recall": 0.7068,
+      "F1": 0.6801,
+      "ROC_AUC": 0.9273,
+      "PR_AUC": 0.7204
+    }
+  },
+  "final_model": {
+    "name": "Random Forest (tuned)",
+    "chosen_because": "Tuned Random Forest experiment selected parameters by stratified training-CV F1.",
+    "hyperparameters": {
+      "model__max_depth": null,
+      "model__min_samples_leaf": 3,
+      "model__n_estimators": 300
+    },
+    "cv_f1": 0.6801,
+    "test_metrics": {
+      "Model": "Random Forest (tuned)",
+      "Accuracy": 0.8959,
+      "Precision": 0.6553,
+      "Recall": 0.7068,
+      "F1": 0.6801,
+      "ROC_AUC": 0.9273,
+      "PR_AUC": 0.7204
+    },
+    "confusion_matrix_test": [
+      [
+        1917,
+        142
+      ],
+      [
+        112,
+        270
+      ]
+    ],
+    "confusion_matrix_note": "rows = actual (no purchase, purchase), columns = predicted"
+  },
+  "top_features": [
+    {
+      "feature": "PageValues",
+      "importance": 0.3639
+    },
+    {
+      "feature": "ExitRates",
+      "importance": 0.076
+    },
+    {
+      "feature": "TotalDuration",
+      "importance": 0.0595
+    },
+    {
+      "feature": "ProductRelated_Duration",
+      "importance": 0.0572
+    },
+    {
+      "feature": "TotalPages",
+      "importance": 0.0451
+    },
+    {
+      "feature": "AvgDurationPerPage",
+      "importance": 0.0442
+    },
+    {
+      "feature": "ProductRelated",
+      "importance": 0.0436
+    },
+    {
+      "feature": "BounceRates",
+      "importance": 0.0423
+    },
+    {
+      "feature": "Administrative_Duration",
+      "importance": 0.0352
+    },
+    {
+      "feature": "Administrative",
+      "importance": 0.0315
+    }
+  ],
+  "permutation_importance_top": [
+    {
+      "feature": "PageValues",
+      "f1_drop": 0.4528
+    },
+    {
+      "feature": "ExitRates",
+      "f1_drop": 0.0335
+    },
+    {
+      "feature": "Month",
+      "f1_drop": 0.0171
+    },
+    {
+      "feature": "Informational",
+      "f1_drop": 0.0079
+    },
+    {
+      "feature": "TrafficType",
+      "f1_drop": 0.0012
+    }
+  ],
+  "feature_selection": {
+    "k": 20,
+    "cv_f1": {
+      "full": 0.6801,
+      "selected": 0.6842
+    },
+    "selected_features": [
+      "Administrative",
+      "Administrative_Duration",
+      "Informational",
+      "ProductRelated",
+      "ProductRelated_Duration",
+      "BounceRates",
+      "ExitRates",
+      "PageValues",
+      "SpecialDay",
+      "TotalPages",
+      "TotalDuration",
+      "Month_May",
+      "Month_Nov",
+      "VisitorType_New_Visitor",
+      "VisitorType_Returning_Visitor",
+      "OperatingSystems_3",
+      "TrafficType_1",
+      "TrafficType_2",
+      "TrafficType_3",
+      "TrafficType_13"
+    ],
+    "comparison": [
+      {
+        "Model": "All features (77)",
+        "Accuracy": 0.8959,
+        "Precision": 0.6553,
+        "Recall": 0.7068,
+        "F1": 0.6801,
+        "ROC_AUC": 0.9273,
+        "PR_AUC": 0.7204
+      },
+      {
+        "Model": "Selected features (20)",
+        "Accuracy": 0.8923,
+        "Precision": 0.642,
+        "Recall": 0.7042,
+        "F1": 0.6717,
+        "ROC_AUC": 0.9306,
+        "PR_AUC": 0.7392
+      }
+    ]
+  },
+  "page_values_diagnostic": {
+    "Model": "Tuned forest without PageValues",
+    "Accuracy": 0.8279,
+    "Precision": 0.4296,
+    "Recall": 0.3037,
+    "F1": 0.3558,
+    "ROC_AUC": 0.7915,
+    "PR_AUC": 0.3717
+  },
+  "clustering": {
+    "k": 3,
+    "silhouette_scores": {
+      "2": 0.4705,
+      "3": 0.4269,
+      "4": 0.3659,
+      "5": 0.3712,
+      "6": 0.3555,
+      "7": 0.3696,
+      "8": 0.3506
+    },
+    "chosen_silhouette": 0.4269,
+    "segments": [
+      {
+        "cluster": 0,
+        "name": "Average Browsers",
+        "sessions": 9951,
+        "share_pct": 81.5,
+        "purchase_rate_pct": 15.2,
+        "avg_pages": 25.56,
+        "avg_duration": 927.65,
+        "avg_bounce": 0.01,
+        "avg_exit": 0.03,
+        "avg_page_values": 6.13
+      },
+      {
+        "cluster": 1,
+        "name": "Heavy Explorers",
+        "sessions": 1324,
+        "share_pct": 10.8,
+        "purchase_rate_pct": 29.8,
+        "avg_pages": 127.1,
+        "avg_duration": 5190.76,
+        "avg_bounce": 0.01,
+        "avg_exit": 0.02,
+        "avg_page_values": 8.81
+      },
+      {
+        "cluster": 2,
+        "name": "Quick Bouncers (low engagement)",
+        "sessions": 930,
+        "share_pct": 7.6,
+        "purchase_rate_pct": 0.6,
+        "avg_pages": 3.44,
+        "avg_duration": 52.87,
+        "avg_bounce": 0.16,
+        "avg_exit": 0.18,
+        "avg_page_values": 0.0
+      }
+    ],
+    "features_used": [
+      "Administrative",
+      "Administrative_Duration",
+      "Informational",
+      "Informational_Duration",
+      "ProductRelated",
+      "ProductRelated_Duration",
+      "BounceRates",
+      "ExitRates",
+      "PageValues",
+      "SpecialDay",
+      "TotalPages",
+      "TotalDuration",
+      "AvgDurationPerPage"
+    ],
+    "target_used_in_clustering": false
+  },
+  "business_insights": [
+    {
+      "id": 1,
+      "finding": "PageValues is the most important predictor of a purchase.",
+      "evidence": "Random Forest importance = 0.364 (next: ExitRates = 0.076). Mean PageValues: 27.26 for buyers vs 2.00 for non-buyers.",
+      "interpretation": "PageValues is associated with historical conversion. Its upstream transaction-based calculation and timing are unverified.",
+      "action": "Audit when PageValues becomes available and how it was calculated. Use the diagnostic without PageValues as a starting point for early-session work."
+    },
+    {
+      "id": 2,
+      "finding": "The segment 'Heavy Explorers' has the highest observed purchase rate (29.8%).",
+      "evidence": "It holds 1324 sessions (10.8% of all sessions), with mean PageValues 8.81 and mean total duration 5191 seconds.",
+      "interpretation": "A small group of visitors browses far more pages and spends much more time than average; they convert far above the overall rate.",
+      "action": "Review checkout friction for this group. Test targeted loyalty messages with a control group before spending broadly."
+    },
+    {
+      "id": 3,
+      "finding": "The segment 'Quick Bouncers (low engagement)' has the lowest purchase rate (0.6%) and 7.6% of all sessions.",
+      "evidence": "Mean bounce rate 0.1600, mean pages 3.4, mean duration 53 s, mean PageValues 0.00.",
+      "interpretation": "This group leaves the site after only a few pages and rarely purchases in the observed dataset.",
+      "action": "Inspect common entry pages for speed or relevance problems. Test a small landing-page improvement with a control group."
+    },
+    {
+      "id": 4,
+      "finding": "Nov has the highest purchase rate (25.5%), far above the overall 15.6%.",
+      "evidence": "2982 sessions in Nov; programme and stock should be ready before this period.",
+      "interpretation": "Conversion varies by month in these data. Campaigns, traffic mix and seasonal demand could all contribute.",
+      "action": "Check if the strongest months repeat in newer data before adjusting stock or staffing."
+    },
+    {
+      "id": 5,
+      "finding": "New visitors convert at 24.9%, against 14.1% for returning visitors.",
+      "evidence": "New visitors: 1693 sessions; returning visitors: 10431 sessions.",
+      "interpretation": "The visitor category is associated with conversion in this sample.",
+      "action": "For returning visitors show a concrete reason to finish the purchase (saved cart reminder, free-shipping threshold); for new visitors keep the first-session journey short and clear."
+    },
+    {
+      "id": 6,
+      "finding": "The tuned Random Forest finds 70.7% of real buyers with 65.5% precision (PR-AUC 0.720).",
+      "evidence": "Test set: 2441 sessions, 382 purchases. Baseline PR-AUC = purchase rate = 0.156.",
+      "interpretation": "The model is far better than chance at ranking buyers, but it still flags many non-buyers. It supports targeting, not decision automation.",
+      "action": "In a later, time-stamped evaluation, check calibration and precision at the contact budget before using scores for prioritisation."
+    }
+  ],
+  "what_if_note": "The What-If simulator changes inputs and re-runs the trained model. This shows how the MODEL output moves, not how a real customer would behave.",
+  "limitations": [
+    "Session-level data only: the same person cannot be followed across visits.",
+    "One shop, one year, no January and no April data.",
+    "OperatingSystems, Browser, Region and TrafficType are anonymous codes.",
+    "Final durations and counts describe completed sessions. The timing and outcome provenance of transaction-associated PageValues are unverified for live use.",
+    "Clusters overlap (low silhouette scores); they are descriptive, not definitive.",
+    "All findings are associations, not causal effects."
+  ]
+}

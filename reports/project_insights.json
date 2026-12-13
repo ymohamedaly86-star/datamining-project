@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "finding": "PageValues is the most important predictor of a purchase.",
+    "evidence": "Random Forest importance = 0.364 (next: ExitRates = 0.076). Mean PageValues: 27.26 for buyers vs 2.00 for non-buyers.",
+    "interpretation": "PageValues is associated with historical conversion. Its upstream transaction-based calculation and timing are unverified.",
+    "action": "Audit when PageValues becomes available and how it was calculated. Use the diagnostic without PageValues as a starting point for early-session work."
+  },
+  {
+    "id": 2,
+    "finding": "The segment 'Heavy Explorers' has the highest observed purchase rate (29.8%).",
+    "evidence": "It holds 1324 sessions (10.8% of all sessions), with mean PageValues 8.81 and mean total duration 5191 seconds.",
+    "interpretation": "A small group of visitors browses far more pages and spends much more time than average; they convert far above the overall rate.",
+    "action": "Review checkout friction for this group. Test targeted loyalty messages with a control group before spending broadly."
+  },
+  {
+    "id": 3,
+    "finding": "The segment 'Quick Bouncers (low engagement)' has the lowest purchase rate (0.6%) and 7.6% of all sessions.",
+    "evidence": "Mean bounce rate 0.1600, mean pages 3.4, mean duration 53 s, mean PageValues 0.00.",
+    "interpretation": "This group leaves the site after only a few pages and rarely purchases in the observed dataset.",
+    "action": "Inspect common entry pages for speed or relevance problems. Test a small landing-page improvement with a control group."
+  },
+  {
+    "id": 4,
+    "finding": "Nov has the highest purchase rate (25.5%), far above the overall 15.6%.",
+    "evidence": "2982 sessions in Nov; programme and stock should be ready before this period.",
+    "interpretation": "Conversion varies by month in these data. Campaigns, traffic mix and seasonal demand could all contribute.",
+    "action": "Check if the strongest months repeat in newer data before adjusting stock or staffing."
+  },
+  {
+    "id": 5,
+    "finding": "New visitors convert at 24.9%, against 14.1% for returning visitors.",
+    "evidence": "New visitors: 1693 sessions; returning visitors: 10431 sessions.",
+    "interpretation": "The visitor category is associated with conversion in this sample.",
+    "action": "For returning visitors show a concrete reason to finish the purchase (saved cart reminder, free-shipping threshold); for new visitors keep the first-session journey short and clear."
+  },
+  {
+    "id": 6,
+    "finding": "The tuned Random Forest finds 70.7% of real buyers with 65.5% precision (PR-AUC 0.720).",
+    "evidence": "Test set: 2441 sessions, 382 purchases. Baseline PR-AUC = purchase rate = 0.156.",
+    "interpretation": "The model is far better than chance at ranking buyers, but it still flags many non-buyers. It supports targeting, not decision automation.",
+    "action": "In a later, time-stamped evaluation, check calibration and precision at the contact budget before using scores for prioritisation."
+  }
+]

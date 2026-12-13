@@ -1,0 +1,4 @@
+Cluster,TotalPages,TotalDuration,AvgDurationPerPage,ProductRelated,ProductRelated_Duration,BounceRates,ExitRates,PageValues,Administrative,Informational,SpecialDay,Sessions,Share_%,PurchaseRate_%,SegmentName
+0,25.56,927.65,39.78,23.35,852.38,0.01,0.03,6.13,1.92,0.3,0.06,9951,81.5,15.2,Average Browsers
+1,127.1,5190.76,46.87,117.54,4683.53,0.01,0.02,8.81,7.12,2.45,0.03,1324,10.8,29.8,Heavy Explorers
+2,3.44,52.87,8.7,3.36,51.83,0.16,0.18,0.0,0.05,0.02,0.13,930,7.6,0.6,Quick Bouncers (low engagement)
