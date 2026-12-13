@@ -2,6 +2,8 @@
 
 **Course** · Data Mining (AIE323)
 
+[Open the live Streamlit app](https://datamining-project-youssef.streamlit.app/)
+
 This project predicts whether an online shopping session ends in a purchase,
 compares classification approaches, and describes visitor behavior with K-Means.
 The Streamlit app serves the trained pipelines and lets users inspect the

@@ -48,5 +48,6 @@ requires an authorized deployment.
 | Local application tested | PASS | Launched a real Streamlit server and exercised the packaged app through Chromium and AppTest. |
 | Deployment readiness | PASS | Clean Windows install, Linux wheel resolution for Python 3.11, reliable paths, model assets, secret exclusions, and documented Community Cloud settings verified. |
 | Final project structure verified | PASS | Verified the submission ZIP, expected assets and reports, and load paths after unpacking. |
-| Supplied batch model in interactive chat | FAIL | The configured `openai/gpt-6.3-astra:batch` returned HTTP 404 on Chat Completions. The private settings preserve that requested model. The non-batch Astra route returned HTTP 402. |
-| Public Cloud deployment and URL | NOT TESTED | Public publishing requires an authorized GitHub repository and Streamlit app configuration. |
+| Supplied batch model in interactive chat | FAIL | The locally configured `openai/gpt-6.3-astra:batch` returned HTTP 404 on Chat Completions. The live deployment uses `openrouter/free`. The non-batch Astra route returned HTTP 402 during local verification. |
+| Public Cloud deployment and URL | PASS | Verified unauthenticated HTTP access and app health. The [public app](https://datamining-project-youssef.streamlit.app/) reproduced a 7.0% baseline prediction, assigned Average Browsers, and showed the What-If increase to 76.5%. |
+| OpenRouter on Streamlit Cloud | PASS | Configured private Streamlit secrets and verified a live `openrouter/free` response. It identified PageValues as the top predictor at 0.364, matching the exported evidence. An earlier request returned an empty response and was handled by the app. |
